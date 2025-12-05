@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor de Mosca de la Fruta – Versión Móvil</title>
+  <meta name="theme-color" content="#22c55e" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-logo">🪰</span>
+        <div class="brand-text">
+          <h1>Monitor de Mosca de la Fruta</h1>
+          <p>Uso con cámara de celular o tablet</p>
+        </div>
+      </div>
+      <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema">
+        🌓
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="intro">
+      <h2>Cómo usar esta herramienta</h2>
+      <ol>
+        <li>Coloca tu <strong>celular o tablet</strong> frente a la trampa pegajosa o atrayente.</li>
+        <li>Pulsa <strong>“Iniciar cámara”</strong> y enfoca la zona donde se pegan las moscas.</li>
+        <li>Pulsa <strong>“Capturar y analizar”</strong> para estimar la presencia de insectos y similitud con mosca de la fruta.</li>
+        <li>Registra los resultados para generar una <strong>serie temporal</strong>.</li>
+      </ol>
+      <p class="hint">
+        Este prototipo usa datos <strong>reales de la imagen capturada</strong> y los compara con una
+        imagen de referencia de <em>mosca de la fruta</em> para estimar similitud. La precisión es limitada,
+        pero permite trabajar conceptos de <em>visión computacional + monitoreo de plagas</em> con estudiantes.
+      </p>
+    </section>
+
+    <section class="card" id="camera-section">
+      <div class="card-header">
+        <h2>1. Cámara y captura</h2>
+      </div>
+      <div class="camera-controls">
+        <div class="camera-buttons">
+          <button id="start-camera" class="primary-btn">🎥 Iniciar cámara</button>
+          <button id="capture-frame" class="secondary-btn" disabled>📸 Capturar y analizar</button>
+        </div>
+        <p id="camera-status" class="status-text">Cámara no iniciada.</p>
+      </div>
+
+      <div class="video-wrapper">
+        <video id="video" autoplay playsinline></video>
+        <div class="roi-overlay">
+          <span>Zona de análisis</span>
+        </div>
+      </div>
+
+      <canvas id="capture-canvas" class="hidden" aria-hidden="true"></canvas>
+      <canvas id="template-canvas" class="hidden" aria-hidden="true"></canvas>
+      <img src="assets/img/fruitfly_template.png" id="fruitfly-template" alt="Referencia mosca de la fruta" class="hidden" />
+    </section>
+
+    <section class="card" id="analysis-section">
+      <div class="card-header">
+        <h2>2. Resultado de análisis</h2>
+        <button id="set-baseline" class="ghost-btn" disabled>📌 Guardar como referencia (fondo limpio)</button>
+      </div>
+      <div id="analysis-output" class="analysis-output">
+        <p class="muted">Aún no se ha realizado ningún análisis.</p>
+      </div>
+    </section>
+
+    <section class="card" id="history-section">
+      <div class="card-header">
+        <h2>3. Historial local</h2>
+        <div class="history-actions">
+          <button id="export-json" class="ghost-btn small">⬇️ Exportar JSON</button>
+          <button id="clear-history" class="ghost-btn small">🧹 Limpiar historial</button>
+        </div>
+      </div>
+      <p class="muted small">
+        Los datos se guardan sólo en <strong>este dispositivo</strong> usando <code>localStorage</code>. El
+        archivo JSON exportado se puede subir a <strong>Google Sheets</strong> o procesar con Apps Script.
+      </p>
+      <div id="history-list" class="history-list empty">
+        <p class="muted">Sin mediciones registradas todavía.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2025 Monitor Educativo de Mosca de la Fruta · ESP32/ESP8266 + app móvil PWA.</p>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(err => {
+          console.error("Error al registrar Service Worker:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
