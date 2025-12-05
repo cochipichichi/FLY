@@ -1,4 +1,4 @@
-const CACHE_NAME = "mosca-fruta-pwa-v1";
+const CACHE_NAME = "mosca-fruta-neotech-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,7 +7,9 @@ const ASSETS = [
   "./assets/js/app.js",
   "./assets/img/fruitfly_template.png",
   "./assets/img/icon-192.png",
-  "./assets/img/icon-512.png"
+  "./assets/img/icon-512.png",
+  "./assets/img/neotech-logo.png",
+  "./assets/img/neotech-logo-footer.png"
 ];
 
 self.addEventListener("install", event => {

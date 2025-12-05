@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitor de Mosca de la Fruta – Versión Móvil</title>
+  <title data-i18n="app_title">Monitor de Mosca de la Fruta – Versión Móvil</title>
   <meta name="theme-color" content="#22c55e" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="assets/css/style.css" />
@@ -12,10 +12,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-logo">🪰</span>
+        <img src="assets/img/neotech-logo.png" alt="Neotech EduLab" class="neotech-logo" />
         <div class="brand-text">
-          <h1>Monitor de Mosca de la Fruta</h1>
-          <p>Uso con cámara de celular o tablet</p>
+          <h1 data-i18n="brand_title">Monitor de Mosca de la Fruta</h1>
+          <p data-i18n="brand_subtitle">Versión móvil + PWA para observación educativa de plagas</p>
         </div>
       </div>
       <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema">
@@ -24,38 +24,66 @@
     </div>
   </header>
 
+  <!-- Barra inclusiva -->
+  <section class="inclusive-bar">
+    <div class="inclusive-left">
+      <button id="font-dec" class="inclusive-btn" aria-label="Disminuir tamaño de fuente">A-</button>
+      <button id="font-inc" class="inclusive-btn" aria-label="Aumentar tamaño de fuente">A+</button>
+      <button id="tts-toggle" class="inclusive-btn" aria-label="Activar lectura en voz alta">🔊</button>
+    </div>
+    <div class="inclusive-right">
+      <span class="inclusive-label" data-i18n="language_label">Idioma:</span>
+      <button class="lang-btn" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="fr">FR</button>
+    </div>
+  </section>
+
   <main class="container">
     <section class="card" id="intro">
-      <h2>Cómo usar esta herramienta</h2>
+      <h2 data-i18n="how_use_title">Cómo usar esta herramienta</h2>
       <ol>
-        <li>Coloca tu <strong>celular o tablet</strong> frente a la trampa pegajosa o atrayente.</li>
-        <li>Pulsa <strong>“Iniciar cámara”</strong> y enfoca la zona donde se pegan las moscas.</li>
-        <li>Pulsa <strong>“Capturar y analizar”</strong> para estimar la presencia de insectos y similitud con mosca de la fruta.</li>
-        <li>Registra los resultados para generar una <strong>serie temporal</strong>.</li>
+        <li data-i18n="how_use_step1">
+          Coloca tu <strong>celular o tablet</strong> frente a la trampa pegajosa o atrayente.
+        </li>
+        <li data-i18n="how_use_step2">
+          Pulsa <strong>“Iniciar cámara”</strong> y enfoca la zona donde se pegan las moscas.
+        </li>
+        <li data-i18n="how_use_step3">
+          Pulsa <strong>“Capturar y analizar”</strong> para estimar la presencia y el tipo de insecto.
+        </li>
+        <li data-i18n="how_use_step4">
+          Registra los resultados, exporta el JSON y conéctalo a tu panel en Google Sheets.
+        </li>
       </ol>
-      <p class="hint">
-        Este prototipo usa datos <strong>reales de la imagen capturada</strong> y los compara con una
-        imagen de referencia de <em>mosca de la fruta</em> para estimar similitud. La precisión es limitada,
-        pero permite trabajar conceptos de <em>visión computacional + monitoreo de plagas</em> con estudiantes.
+      <p class="hint" data-i18n="how_use_hint">
+        Este prototipo usa la imagen real capturada por la cámara, la compara con una plantilla de
+        <em>mosca de la fruta</em> y genera indicadores estimados. No reemplaza sistemas profesionales, pero es ideal para proyectos STEM, agricultura escolar e investigación escolar.
       </p>
     </section>
 
     <section class="card" id="camera-section">
       <div class="card-header">
-        <h2>1. Cámara y captura</h2>
+        <h2 data-i18n="camera_title">1. Cámara y captura</h2>
       </div>
       <div class="camera-controls">
         <div class="camera-buttons">
-          <button id="start-camera" class="primary-btn">🎥 Iniciar cámara</button>
-          <button id="capture-frame" class="secondary-btn" disabled>📸 Capturar y analizar</button>
+          <button id="start-camera" class="primary-btn" data-i18n="btn_start_camera">
+            🎥 Iniciar cámara
+          </button>
+          <button id="capture-frame" class="secondary-btn" disabled data-i18n="btn_capture_analyze">
+            📸 Capturar y analizar
+          </button>
         </div>
-        <p id="camera-status" class="status-text">Cámara no iniciada.</p>
+        <p id="camera-status" class="status-text" data-i18n="camera_status_idle">
+          Cámara no iniciada.
+        </p>
       </div>
 
       <div class="video-wrapper">
         <video id="video" autoplay playsinline></video>
         <div class="roi-overlay">
-          <span>Zona de análisis</span>
+          <span data-i18n="roi_label">Zona de análisis</span>
         </div>
       </div>
 
@@ -66,34 +94,65 @@
 
     <section class="card" id="analysis-section">
       <div class="card-header">
-        <h2>2. Resultado de análisis</h2>
-        <button id="set-baseline" class="ghost-btn" disabled>📌 Guardar como referencia (fondo limpio)</button>
+        <h2 data-i18n="analysis_title">2. Resultado de análisis</h2>
+        <button id="set-baseline" class="ghost-btn" disabled data-i18n="btn_set_baseline">
+          📌 Guardar como referencia (fondo limpio)
+        </button>
       </div>
       <div id="analysis-output" class="analysis-output">
-        <p class="muted">Aún no se ha realizado ningún análisis.</p>
+        <p class="muted" data-i18n="analysis_empty">Aún no se ha realizado ningún análisis.</p>
       </div>
     </section>
 
     <section class="card" id="history-section">
       <div class="card-header">
-        <h2>3. Historial local</h2>
+        <h2 data-i18n="history_title">3. Historial local & envío de datos</h2>
         <div class="history-actions">
-          <button id="export-json" class="ghost-btn small">⬇️ Exportar JSON</button>
-          <button id="clear-history" class="ghost-btn small">🧹 Limpiar historial</button>
+          <button id="send-email" class="ghost-btn small" data-i18n="btn_send_email">
+            ✉️ Enviar último resultado a correo
+          </button>
+          <button id="export-json" class="ghost-btn small" data-i18n="btn_export_json">
+            ⬇️ Exportar JSON
+          </button>
+          <button id="clear-history" class="ghost-btn small" data-i18n="btn_clear_history">
+            🧹 Limpiar historial
+          </button>
         </div>
       </div>
-      <p class="muted small">
-        Los datos se guardan sólo en <strong>este dispositivo</strong> usando <code>localStorage</code>. El
-        archivo JSON exportado se puede subir a <strong>Google Sheets</strong> o procesar con Apps Script.
+      <p class="muted small" data-i18n="history_hint">
+        Los datos se guardan sólo en <strong>este dispositivo</strong> usando <code>localStorage</code>.
+        El archivo JSON exportado se puede subir a <strong>Google Sheets</strong> o procesar con Apps Script.
+        Opcionalmente, puedes enviar el último resultado a <strong>neotechedulab@gmail.com</strong>
+        a través de un webhook de Apps Script.
       </p>
       <div id="history-list" class="history-list empty">
-        <p class="muted">Sin mediciones registradas todavía.</p>
+        <p class="muted" data-i18n="history_empty">Sin mediciones registradas todavía.</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© 2025 Monitor Educativo de Mosca de la Fruta · ESP32/ESP8266 + app móvil PWA.</p>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="assets/img/neotech-logo-footer.png" alt="Neotech EduLab" class="neotech-footer-logo" />
+        <div>
+          <p class="footer-title">
+            Neotech EduLab · <span data-i18n="footer_slogan">Educación inmersiva, IoT & sustentabilidad escolar</span>
+          </p>
+          <p class="footer-meta">
+            © 2025 · <span data-i18n="footer_rights">Desarrollado como recurso educativo abierto para liceos, escuelas y proyectos STEM.</span>
+          </p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <p class="footer-tag" data-i18n="footer_focus">
+          🪰 Foco principal: detección educativa de mosca de la fruta, sin dejar de observar otros insectos.
+        </p>
+        <p class="footer-contact">
+          ✉️ <a href="mailto:neotechedulab@gmail.com">neotechedulab@gmail.com</a>
+        </p>
+      </div>
+    </div>
   </footer>
 
   <script src="assets/js/app.js"></script>
